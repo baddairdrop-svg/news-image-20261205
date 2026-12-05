@@ -485,9 +485,9 @@ def draw_also(cv, also, x, y, w, h):
         color = REGION_COLOR.get(story["region"], GOLD)
         picto(cv, story["scene"], cx + 9, cy + 9, 7, color)
         head = "%d. %s" % (story["n"], story["head"])
-        while text_width(head, "SANSB", 7.4) > col_w - 30 and len(head) > 12:
+        while text_width(head, "SANSB", 7.8) > col_w - 30 and len(head) > 12:
             head = head[:-2].rstrip() + "…"
-        draw_text(cv, cx + 20, cy, head, "SANSB", 7.4, PAPER)
+        draw_text(cv, cx + 20, cy, head, "SANSB", 7.8, PAPER)
         meta = "%s · %s · %s" % (story["region"], story["src"],
                                  story["status"])
         while text_width(meta, "SANS", 7) > col_w - 30 and len(meta) > 12:

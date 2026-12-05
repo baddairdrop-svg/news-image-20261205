@@ -125,35 +125,35 @@ STORIES = [
          src="Kent Police - Sky", status="OFFICIAL", scene="boat",
          lon=1.3, lat=51.1),
     dict(n=16, region="E. EUROPE", cat="AVIATION", loc="POLAND",
-         head="Poland closes two airports during strike",
+         head="Poland closes 2 airports in strike",
          body="Lublin and Rzeszow closed overnight 5 Dec to free "
               "airspace for military aviation as air defences "
               "deployed.",
          why="Preventive, officials said.",
          src="Polish Air Navigation", status="OFFICIAL", scene="plane"),
     dict(n=17, region="W. EUROPE", cat="POLITICS", loc="BRUSSELS, BELGIUM",
-         head="Belgium PM calls coalition back Monday",
+         head="Belgium PM calls coalition Monday",
          body="Bart De Wever set Monday 13:00 GMT talks to avert "
               "collapse, with 10bn euros of savings needed by "
               "31 December.",
          why="Deficit forecast 5.2% this year.",
          src="Reuters", status="OFFICIAL", scene="flag"),
     dict(n=18, region="W. EUROPE", cat="DIPLOMACY", loc="NARVA, ESTONIA",
-         head="France to halve Russian tourist visas",
+         head="France halves Russian tourist visas",
          body="Paris will halve tourist visas in 2027 versus 2025 "
               "and tighten monitoring of Russian diplomats in "
               "Schengen.",
          why="Announced Saturday by FM Barrot.",
          src="AFP", status="OFFICIAL", scene="flag"),
     dict(n=19, region="W. EUROPE", cat="FOOTBALL", loc="WEMBLEY, UK",
-         head="England, Ireland, Netherlands qualify",
+         head="England, Ireland, Netherlands in",
          body="England beat Ukraine 3-0 (7-0 agg), Ireland beat "
               "Poland 2-0, Netherlands beat Slovenia 3-0 to "
               "reach the 2027 Women's World Cup.",
          why="England's seventh World Cup.",
          src="Reuters", status="CONFIRMED", scene="ball"),
     dict(n=20, region="N. EUROPE", cat="FOOTBALL", loc="REYKJAVIK, ICELAND",
-         head="Iceland reach first Women's World Cup",
+         head="Iceland reach first World Cup",
          body="Iceland beat Portugal 3-1 (5-2 agg). Norway beat "
               "Wales 7-0 and Sweden advanced despite losing "
               "0-1 to Scotland.",
@@ -167,28 +167,28 @@ STORIES = [
          why="Yellow bib retained.",
          src="FIS", status="CONFIRMED", scene="ski"),
     dict(n=22, region="E. EUROPE", cat="ENERGY", loc="ST PETERSBURG, RUSSIA",
-         head="Putin launches icebreaker Leningrad",
+         head="Putin launches Leningrad icebreaker",
          body="Sixth Project 22220 nuclear icebreaker launched "
               "Saturday, delivery scheduled December 2028. "
               "Arctic cargo topped 41M tonnes by 30 Nov.",
          why="Not operational yet.",
          src="Kremlin - TASS", status="REPORTED", scene="ship"),
     dict(n=23, region="MID-EAST", cat="DIPLOMACY", loc="DOHA, QATAR",
-         head="Al-Sharaa: Israel walked away last moment",
+         head="Al-Sharaa: Israel walked away late",
          body="Syria's president told Doha Israel repeatedly "
               "backed out late, and unveiled $11bn power and "
               "2M-home plans.",
          why="Amir met al-Sharaa Saturday, QNA said.",
          src="MEE - QNA", status="REPORTED", scene="forum"),
     dict(n=24, region="MID-EAST", cat="POLITICS", loc="JERUSALEM, ISRAEL",
-         head="Eisenkot races Sunday midnight deadline",
+         head="Eisenkot races Sunday deadline",
          body="Saturday reports: Eisenkot will tell President "
               "Herzog he has formed a government without an "
               "extension. 61 of 120 seats needed.",
          why="Blocs stand 53, 48 and 19.",
          src="Finwire - TBS", status="REPORTED", scene="court"),
     dict(n=25, region="AFRICA", cat="SECURITY", loc="LOWER SHABELLE, SOMALIA",
-         head="Somalia says strike killed commander",
+         head="Somalia: strike killed commander",
          body="The Defence Ministry said an airstrike killed "
               "senior Al-Shabaab explosives commander Arabey "
               "Mahad and two others.",
@@ -223,21 +223,21 @@ STORIES = [
          why="Outlook only, no outcome confirmed.",
          src="NOAA SPC", status="OFFICIAL", scene="storm"),
     dict(n=30, region="N. AMERICA", cat="COURTS", loc="NEW YORK, USA",
-         head="Mangione asks for no more than 25 years",
+         head="Mangione asks for max 25 years",
          body="Defence filed Saturday seeking 25 years at most. "
               "Prosecutors will seek life; sentencing is set "
               "for 18 December.",
          why="'I am certainly not a hero,' he wrote.",
          src="Reuters", status="CONFIRMED", scene="court"),
     dict(n=31, region="N. AMERICA", cat="DEFENCE", loc="SIMI VALLEY, USA",
-         head="Hegseth: $1.5T budget 'absolute requirement'",
+         head="Hegseth: '$1.5T requirement'",
          body="$1.15T base plus $350bn reconciliation for Golden "
               "Dome, drones and munitions, he told the Reagan "
               "forum Saturday.",
          why="Funding resolution expires 11 Dec.",
          src="Breaking Defense", status="CONFIRMED", scene="shield"),
     dict(n=32, region="N. AMERICA", cat="CYBER", loc="OTTAWA, CANADA",
-         head="Hack exposes data of about 18,000 workers",
+         head="Hack exposes 18,000 workers' data",
          body="IRCC access-card data - names, photos, birth "
               "dates - was compromised. The breach was found "
               "5 November, reported Saturday.",
@@ -265,20 +265,20 @@ STORIES = [
          why="Bloc GDP about $3,600bn, 270M people.",
          src="Yonhap - MOTIR", status="OFFICIAL", scene="trade"),
     dict(n=36, region="SE ASIA", cat="ECONOMY", loc="IPOH, MALAYSIA",
-         head="Johor-Singapore zone: RM88.83bn approved",
+         head="Johor-Singapore SEZ RM88.83bn",
          body="Leaders pushed the next SEZ phase Saturday. "
               "RM88.83bn approved since Jan 2025, RM40.3bn "
               "implemented, 28,755 potential jobs.",
          why="Blueprint due early 2027.",
          src="Joint statement", status="OFFICIAL", scene="trade"),
     dict(n=37, region="E. EUROPE", cat="WAR", loc="ZAPORIZHZHIA, UKRAINE",
-         head="Tree-square drone strike injures five",
+         head="Tree-square strike injures five",
          body="Two Molniya drones hit Artists' Square around noon "
               "Saturday, injuring five incl. a toddler and baby.",
          why="Separate from the overnight toll.",
          src="National Police", status="REPORTED", scene="target"),
     dict(n=38, region="W. EUROPE", cat="DIPLOMACY", loc="BRUSSELS, EU",
-         head="EU: civilian attacks could be war crimes",
+         head="EU: attacks could be war crimes",
          body="Kaja Kallas spoke for the 27 on Saturday; Ukraine "
               "has opened over 200,000 investigations.",
          why="18 EU members also investigating.",
@@ -290,7 +290,7 @@ STORIES = [
          why="Maiden World Cup victory.",
          src="Reuters", status="CONFIRMED", scene="ski"),
     dict(n=40, region="MID-EAST", cat="DIPLOMACY", loc="DOHA, QATAR",
-         head="Qatar PM: mediation facing challenges",
+         head="Qatar PM: mediation challenged",
          body="Opening the Doha Forum Saturday, he said US-Iran "
               "mediation faces many challenges, no exit strategy.",
          why="Forum runs 5-6 December.",
@@ -308,25 +308,25 @@ STORIES = [
          why="Seawall project signed.",
          src="Japan MOFA", status="OFFICIAL", scene="plane"),
     dict(n=43, region="OCEANIA", cat="BASKETBALL", loc="AUCKLAND, NZ",
-         head="Australia beats NZ in both U15 finals",
+         head="Australia sweeps NZ in U15 finals",
          body="Men 97-75, women 85-65 - fourth straight Oceania "
               "titles; top two reach the U16 Asia Cup 2027.",
          why="20th straight men's win.",
          src="FIBA", status="CONFIRMED", scene="ball"),
     dict(n=44, region="GLOBAL", cat="UNITED NATIONS", loc="DOHA, QATAR",
-         head="Paralysed Council stalls UN chief vote",
+         head="Council stalls UN chief vote",
          body="Guterres said Saturday the election is stalled; "
               "8 candidates, his term ends 31 December.",
          why="Two P5 members at war, he noted.",
          src="UN News", status="OFFICIAL", scene="forum"),
     dict(n=45, region="SPACE", cat="SPACE", loc="ISS",
-         head="Astronaut set to run marathon on ISS",
+         head="Astronaut to run ISS marathon",
          body="Anil Menon was set to run 42 km on the station "
               "treadmill Saturday - a preview, not a result.",
          why="Third St. Jude space race.",
          src="AP", status="REPORTED", scene="protest"),
     dict(n=46, region="GLOBAL", cat="EARTHQUAKE", loc="EAST PACIFIC RISE",
-         head="M6.1 quake, southern East Pacific Rise",
+         head="M6.1 quake, East Pacific Rise",
          body="USGS recorded M6.1 at 05:49 UTC Saturday, depth "
               "10 km, Green alert, no tsunami flag.",
          why="No population exposed to shaking.",
