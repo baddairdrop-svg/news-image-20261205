@@ -410,6 +410,11 @@ def picto(cv, key, cx, cy, s, rgb):
     elif key == "chip":
         cv.rect(D(cx - s * 0.7), D(cy - s * 0.7), D(s * 1.4), D(s * 1.4), rgb)
         cv.circle(D(cx), D(cy), D(s * 0.3), (252, 250, 244))
+    elif key == "paw":
+        cv.ellipse(D(cx), D(cy + s * 0.35), D(s * 0.7), D(s * 0.55), rgb)
+        for dx, dy in ((-0.65, -0.35), (-0.22, -0.6), (0.22, -0.6),
+                       (0.65, -0.35)):
+            cv.circle(D(cx + dx * s), D(cy + dy * s), D(s * 0.28), rgb)
     elif key == "protest":
         person(cv, cx, cy, s * 2, rgb)
     elif key == "bus":

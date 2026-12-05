@@ -1,6 +1,6 @@
 """Locked story selection for Saturday 5 December 2026.
 
-36 stories selected from a locked database of 58 verified
+46 stories selected from a locked database of 58 verified
 stories across 13 regions (190 candidates checked, 69 held
 in DATE CHECK). Every figure below comes from the primary
 or wire source named on the card, verified in research on
@@ -271,6 +271,66 @@ STORIES = [
               "implemented, 28,755 potential jobs.",
          why="Blueprint due early 2027.",
          src="Joint statement", status="OFFICIAL", scene="trade"),
+    dict(n=37, region="E. EUROPE", cat="WAR", loc="ZAPORIZHZHIA, UKRAINE",
+         head="Tree-square drone strike injures five",
+         body="Two Molniya drones hit Artists' Square around noon "
+              "Saturday, injuring five incl. a toddler and baby.",
+         why="Separate from the overnight toll.",
+         src="National Police", status="REPORTED", scene="target"),
+    dict(n=38, region="W. EUROPE", cat="DIPLOMACY", loc="BRUSSELS, EU",
+         head="EU: civilian attacks could be war crimes",
+         body="Kaja Kallas spoke for the 27 on Saturday; Ukraine "
+              "has opened over 200,000 investigations.",
+         why="18 EU members also investigating.",
+         src="AFP", status="OFFICIAL", scene="flag"),
+    dict(n=39, region="W. EUROPE", cat="SKIING", loc="BEAVER CREEK, USA",
+         head="Haaser wins first World Cup race",
+         body="Austria's Raphael Haaser won the super-G in "
+              "1:09.76, Odermatt +0.17, Kriechmayr +0.24.",
+         why="Maiden World Cup victory.",
+         src="Reuters", status="CONFIRMED", scene="ski"),
+    dict(n=40, region="MID-EAST", cat="DIPLOMACY", loc="DOHA, QATAR",
+         head="Qatar PM: mediation facing challenges",
+         body="Opening the Doha Forum Saturday, he said US-Iran "
+              "mediation faces many challenges, no exit strategy.",
+         why="Forum runs 5-6 December.",
+         src="AP", status="REPORTED", scene="forum"),
+    dict(n=41, region="S. ASIA", cat="ANIMALS", loc="CHENNAI, INDIA",
+         head="Tiger T37 escapes zoo; drone search",
+         body="The 12-year-old male was found missing Saturday "
+              "morning; 25 teams and 10+ drones searched all day.",
+         why="Not recaptured by late Saturday.",
+         src="PTI", status="REPORTED", scene="paw"),
+    dict(n=42, region="E. ASIA", cat="DIPLOMACY", loc="NUKU'ALOFA, TONGA",
+         head="Japan FM makes first visit to Tonga",
+         body="Motegi met the King and PM; meetings 5 Dec local "
+              "(4 Dec UTC), first reported by MOFA on 5 Dec.",
+         why="Seawall project signed.",
+         src="Japan MOFA", status="OFFICIAL", scene="plane"),
+    dict(n=43, region="OCEANIA", cat="BASKETBALL", loc="AUCKLAND, NZ",
+         head="Australia beats NZ in both U15 finals",
+         body="Men 97-75, women 85-65 - fourth straight Oceania "
+              "titles; top two reach the U16 Asia Cup 2027.",
+         why="20th straight men's win.",
+         src="FIBA", status="CONFIRMED", scene="ball"),
+    dict(n=44, region="GLOBAL", cat="UNITED NATIONS", loc="DOHA, QATAR",
+         head="Paralysed Council stalls UN chief vote",
+         body="Guterres said Saturday the election is stalled; "
+              "8 candidates, his term ends 31 December.",
+         why="Two P5 members at war, he noted.",
+         src="UN News", status="OFFICIAL", scene="forum"),
+    dict(n=45, region="SPACE", cat="SPACE", loc="ISS",
+         head="Astronaut set to run marathon on ISS",
+         body="Anil Menon was set to run 42 km on the station "
+              "treadmill Saturday - a preview, not a result.",
+         why="Third St. Jude space race.",
+         src="AP", status="REPORTED", scene="protest"),
+    dict(n=46, region="GLOBAL", cat="EARTHQUAKE", loc="EAST PACIFIC RISE",
+         head="M6.1 quake, southern East Pacific Rise",
+         body="USGS recorded M6.1 at 05:49 UTC Saturday, depth "
+              "10 km, Green alert, no tsunami flag.",
+         why="No population exposed to shaking.",
+         src="USGS", status="OFFICIAL", scene="storm"),
 ]
 
 STATS = [

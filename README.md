@@ -8,7 +8,7 @@ A 1024×1024 premium editorial front page summing up the
 world news of Saturday 5 December 2026, drawn entirely by
 `main.py` with the Python standard library only.
 
-36 stories are shown (3 heroes, 12 cards, 21 ALSO lines),
+46 stories are shown (3 heroes, 12 cards, 31 ALSO lines),
 selected from a locked research database of 58 verified
 stories across 13 regions (190 candidates checked, 69 held
 in DATE CHECK). Every story happened or was first reported

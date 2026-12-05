@@ -337,7 +337,7 @@ def draw_masthead(cv):
     cv.rect(D(0), D(100), D(1024), D(3), GOLD)
     draw_text(cv, 16, 10, "THE WORLD IN ONE DAY", "SANSB", 10, GOLD,
               tracking=2.2)
-    draw_right(cv, 1008, 10, "36 STORIES · 13 REGIONS · ALL 5 DEC 2026 · UTC",
+    draw_right(cv, 1008, 10, "46 STORIES · 13 REGIONS · ALL 5 DEC 2026 · UTC",
                "SANSB", 8.5, IVORY, tracking=0.6)
     draw_text(cv, 16, 24, "Saturday 5 December 2026", "SERIFB", 44, PAPER)
     draw_text(cv, 16, 76,
@@ -468,11 +468,11 @@ def draw_map_panel(cv, stories, x, y, w, h):
 def draw_also(cv, also, x, y, w, h):
     cv.rect(D(x), D(y), D(w), D(h), NAVY2)
     cv.frame(D(x), D(y), D(w), D(h), NAVY3, thick=D(1))
-    draw_text(cv, x + 10, y + 8, "ALSO ON SATURDAY 5 DECEMBER — 21 MORE",
+    draw_text(cv, x + 10, y + 8, "ALSO ON SATURDAY 5 DECEMBER — 31 MORE",
               "SANSB", 8.5, GOLD, tracking=1.0)
     draw_right(cv, x + w - 10, y + 8, "ALL DATED 5 DEC · SOURCED",
                "SANSB", 7, IVORY)
-    cols = 2
+    cols = 3
     rows = (len(also) + cols - 1) // cols
     col_w = (w - 24) / cols
     row_h = (h - 34) / rows
@@ -484,10 +484,14 @@ def draw_also(cv, also, x, y, w, h):
             cv.rect(D(cx), D(cy - 3), D(col_w - 12), D(1), NAVY3)
         color = REGION_COLOR.get(story["region"], GOLD)
         picto(cv, story["scene"], cx + 9, cy + 9, 7, color)
-        draw_text(cv, cx + 20, cy, "%d. %s" % (story["n"], story["head"]),
-                  "SANSB", 7.8, PAPER)
+        head = "%d. %s" % (story["n"], story["head"])
+        while text_width(head, "SANSB", 7.4) > col_w - 30 and len(head) > 12:
+            head = head[:-2].rstrip() + "…"
+        draw_text(cv, cx + 20, cy, head, "SANSB", 7.4, PAPER)
         meta = "%s · %s · %s" % (story["region"], story["src"],
                                  story["status"])
+        while text_width(meta, "SANS", 7) > col_w - 30 and len(meta) > 12:
+            meta = meta[:-2].rstrip() + "…"
         draw_text(cv, cx + 20, cy + 10, meta, "SANS", 7,
                   (150, 168, 196))
 
@@ -520,7 +524,7 @@ def draw_footer(cv):
               "/ CLAIM as labelled · All times UTC",
               "SANS", 7.4, IVORY)
     draw_right(cv, 1008, y + 46,
-               "All 36 dated Sat 5 Dec 2026 · original drawings, not photos",
+               "All 46 dated Sat 5 Dec 2026 · original drawings, not photos",
                "SANS", 7.4, (150, 168, 196))
 
 
