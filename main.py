@@ -402,8 +402,7 @@ def draw_hero(cv, story, x, y, w, h):
     ty += 2
     ty = draw_wrapped(cv, x + 10, ty, story["body"], "SANS", 8.6,
                       SLATE_DARK, w - 20, 11, max_lines=4)
-    cv.rect(D(x + 10), D(ty + 2), D(24), D(2), GOLD)
-    draw_wrapped(cv, x + 10, ty + 7, "WHY IT MATTERS: " + story["why"],
+    draw_wrapped(cv, x + 10, ty + 4, story["why"],
                  "SANS", 7.8, SLATE, w - 20, 10, max_lines=2)
     by = y + h - 18
     draw_text(cv, x + 10, by + 2, story["src"], "SANS", 7.5, SLATE)
@@ -431,8 +430,7 @@ def draw_main_card(cv, story, x, y, w, h):
     ty += 2
     ty = draw_wrapped(cv, x + 9, ty, story["body"], "SANS", 8.4,
                       SLATE_DARK, w - 18, 10.5, max_lines=4)
-    cv.rect(D(x + 9), D(ty + 2), D(22), D(2), GOLD)
-    draw_wrapped(cv, x + 9, ty + 7, "WHY IT MATTERS: " + story["why"],
+    draw_wrapped(cv, x + 9, ty + 4, story["why"],
                  "SANS", 7.6, SLATE, w - 18, 9.5, max_lines=2)
     by = y + h - 18
     draw_text(cv, x + 9, by + 2, story["src"], "SANS", 7.2, SLATE)
@@ -442,7 +440,7 @@ def draw_main_card(cv, story, x, y, w, h):
 
 
 def draw_tier_card(cv, story, x, y, w, h, scene_h, head_size,
-                   body_size, show_why, body_lines=3):
+                   body_size, show_context, body_lines=3):
     card_frame(cv, x, y, w, h)
     # scene fills the card top edge-to-edge (no white strip above it)
     cv.clip = (D(x + 1), D(y + 1), D(x + w - 1), D(y + 1 + scene_h))
@@ -463,11 +461,10 @@ def draw_tier_card(cv, story, x, y, w, h, scene_h, head_size,
     ty = draw_wrapped(cv, x + 9, ty, story["body"], "SANS", body_size,
                       SLATE_DARK, w - 18, body_size + 2,
                       max_lines=body_lines)
-    if show_why:
-        cv.rect(D(x + 9), D(ty + 2), D(22), D(2), GOLD)
-        draw_wrapped(cv, x + 9, ty + 7,
-                     "WHY IT MATTERS: " + story["why"], "SANS", 7.6,
-                     SLATE, w - 18, 9.5, max_lines=2)
+    if show_context:
+        # editorial context sentence, no label, no decorative rule
+        draw_wrapped(cv, x + 9, ty + 4, story["why"], "SANS", 7.8,
+                     SLATE, w - 18, 10, max_lines=2)
     by = y + h - 18
     draw_text(cv, x + 9, by + 2, story["src"], "SANS", 7.2, SLATE)
     bw = text_width(story["status"], "SANSB", 7.2) + 10
