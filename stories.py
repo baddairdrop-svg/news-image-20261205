@@ -8,10 +8,10 @@ or wire source named on the card, verified in research on
 """
 
 REGION_COUNTS = [
-    ("E. EUROPE", 5), ("W. EUROPE", 7), ("N. EUROPE", 2),
-    ("MID-EAST", 11), ("AFRICA", 6), ("N. AMERICA", 7),
-    ("S. AMERICA", 2), ("S. ASIA", 4), ("E. ASIA", 3),
-    ("SE ASIA", 3), ("OCEANIA", 3), ("GLOBAL", 3),
+    ("E. EUROPE", 2), ("W. EUROPE", 2), ("N. EUROPE", 1),
+    ("MID-EAST", 5), ("AFRICA", 4), ("N. AMERICA", 3),
+    ("S. AMERICA", 1), ("S. ASIA", 2), ("E. ASIA", 1),
+    ("SE ASIA", 2), ("OCEANIA", 1), ("GLOBAL", 2),
     ("SPACE", 2),
 ]
 

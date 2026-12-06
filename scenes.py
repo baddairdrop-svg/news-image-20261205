@@ -108,17 +108,41 @@ def flag_pole(cv, cx, top, h, rgb, cloth):
 # ------------------------- hero + grid scenes -------------------------
 
 def scene_vote(cv, x, y, w, h):
+    # Reconstructed polling station: ballot table with sign, marble
+    # drums, officials behind the table, voter queue in front.
     wash(cv, x, y, w, h, (250, 236, 196), (238, 196, 130))
-    sun_disc(cv, x + w * 0.86, y + h * 0.24, h * 0.13)
-    cv.rect(D(x), D(y + h * 0.78), D(w), D(h * 0.22), (150, 104, 62))
-    # marble drums in a row
-    for i in range(5):
-        dx = x + w * (0.08 + 0.17 * i)
-        cv.rect(D(dx), D(y + h * 0.44), D(w * 0.12), D(h * 0.34), (52, 64, 92))
-        cv.rect(D(dx), D(y + h * 0.44), D(w * 0.12), D(h * 0.06), (214, 180, 92))
-        cv.circle(D(dx + w * 0.06), D(y + h * 0.62), D(h * 0.045), (252, 250, 244))
-    cv.circle(D(x + w * 0.30), D(y + h * 0.30), D(h * 0.06), (184, 58, 50))
-    crowd(cv, x + w * 0.55, y + h * 0.52, w * 0.42, h * 0.26, (62, 48, 40), n=5)
+    sun_disc(cv, x + w * 0.9, y + h * 0.2, h * 0.12)
+    cv.rect(D(x), D(y + h * 0.8), D(w), D(h * 0.2), (150, 104, 62))
+    # sign board above the table
+    cv.rect(D(x + w * 0.3), D(y + h * 0.08), D(w * 0.4), D(h * 0.16),
+            (252, 250, 244))
+    cv.frame(D(x + w * 0.3), D(y + h * 0.08), D(w * 0.4), D(h * 0.16),
+             (52, 64, 92), thick=D(1.6))
+    cv.rect(D(x + w * 0.36), D(y + h * 0.13), D(w * 0.28), D(h * 0.05),
+            (52, 64, 92))
+    # officials behind the table
+    for i in range(3):
+        person(cv, x + w * (0.38 + 0.12 * i), y + h * 0.42, h * 0.3,
+               (52, 64, 92))
+    # ballot table
+    cv.rect(D(x + w * 0.26), D(y + h * 0.52), D(w * 0.48), D(h * 0.05),
+            (110, 76, 44))
+    cv.rect(D(x + w * 0.29), D(y + h * 0.57), D(w * 0.05), D(h * 0.23),
+            (110, 76, 44))
+    cv.rect(D(x + w * 0.66), D(y + h * 0.57), D(w * 0.05), D(h * 0.23),
+            (110, 76, 44))
+    # marble drums on and beside the table
+    for i, dx in enumerate((0.32, 0.44, 0.56, 0.8)):
+        dy = y + h * (0.3 if i < 3 else 0.46)
+        cv.rect(D(x + w * dx), D(dy), D(w * 0.09), D(h * 0.22), (52, 64, 92))
+        cv.rect(D(x + w * dx), D(dy), D(w * 0.09), D(h * 0.045),
+                (214, 180, 92))
+        cv.circle(D(x + w * (dx + 0.045)), D(dy + h * 0.12), D(h * 0.035),
+                  (252, 250, 244))
+    cv.circle(D(x + w * 0.485), D(y + h * 0.26), D(h * 0.045), (184, 58, 50))
+    # voter queue, left foreground
+    crowd(cv, x + w * 0.04, y + h * 0.5, w * 0.2, h * 0.3, (62, 48, 40), n=4)
+    person(cv, x + w * 0.9, y + h * 0.62, h * 0.34, (120, 60, 48))
 
 
 def scene_dam(cv, x, y, w, h):
@@ -148,32 +172,77 @@ def scene_dam(cv, x, y, w, h):
 
 
 def scene_court(cv, x, y, w, h):
+    # Reconstructed institutional building: columned portico, steps,
+    # and a US flag flying at the right of the facade.
     wash(cv, x, y, w, h, (236, 228, 208), (206, 192, 162))
-    portico(cv, x + w * 0.16, y + h * 0.16, w * 0.68, h * 0.62, (92, 98, 116))
-    flag_pole(cv, x + w * 0.5, y + h * 0.05, h * 0.2, (70, 76, 96), (184, 58, 50))
-    cv.rect(D(x), D(y + h * 0.82), D(w), D(h * 0.18), (150, 138, 112))
-    # rifle squad silhouettes, distant and small
+    portico(cv, x + w * 0.1, y + h * 0.14, w * 0.62, h * 0.6, (92, 98, 116))
+    # steps
+    for i in range(3):
+        cv.rect(D(x + w * (0.12 - 0.02 * i)), D(y + h * (0.74 + 0.045 * i)),
+                D(w * (0.58 + 0.04 * i)), D(h * 0.04), (168, 156, 130))
+    # US flag on a tall pole
+    fx = x + w * 0.8
+    cv.line(D(fx), D(y + h * 0.06), D(fx), D(y + h * 0.82), (70, 76, 96),
+            thick=D(1.8))
+    fw, fh = w * 0.17, h * 0.2
+    for i in range(5):
+        cv.rect(D(fx), D(y + h * 0.06 + fh * i / 5), D(fw), D(fh / 5),
+                (184, 58, 50) if i % 2 == 0 else (252, 250, 244))
+    cv.rect(D(fx), D(y + h * 0.06), D(fw * 0.45), D(fh * 0.55), (36, 52, 110))
+    for r in range(3):
+        for c in range(3):
+            cv.circle(D(fx + fw * (0.08 + 0.13 * c)),
+                      D(y + h * 0.06 + fh * (0.12 + 0.18 * r)),
+                      D(h * 0.012), (252, 250, 244))
+    cv.rect(D(x), D(y + h * 0.86), D(w), D(h * 0.14), (150, 138, 112))
+    # distant squad silhouettes on the steps
     for i in range(4):
-        cx = x + w * (0.3 + 0.13 * i)
-        person(cv, cx, y + h * 0.74, h * 0.2, (44, 48, 64))
-        cv.line(D(cx + h * 0.03), D(y + h * 0.68), D(cx + h * 0.16),
-                D(y + h * 0.62), (44, 48, 64), thick=D(1.4))
+        cx = x + w * (0.24 + 0.11 * i)
+        person(cv, cx, y + h * 0.78, h * 0.16, (44, 48, 64))
 
 
 def scene_mine(cv, x, y, w, h):
+    # Reconstructed desert mine: layered ridges, terraced pit,
+    # headframe, conveyor and a haul truck in the foreground.
     wash(cv, x, y, w, h, (252, 222, 168), (226, 168, 104))
-    ridge(cv, x, y + h * 0.3, w, h * 0.5, (146, 96, 58), seed=5)
-    ridge(cv, x, y + h * 0.48, w, h * 0.34, (112, 72, 44), seed=9)
-    # mine headframe
-    hx = x + w * 0.58
-    cv.line(D(hx), D(y + h * 0.82), D(hx + w * 0.1), D(y + h * 0.3),
-            (52, 48, 48), thick=D(2.2))
-    cv.line(D(hx + w * 0.2), D(y + h * 0.82), D(hx + w * 0.1), D(y + h * 0.3),
-            (52, 48, 48), thick=D(2.2))
-    cv.circle(D(hx + w * 0.1), D(y + h * 0.3), D(h * 0.05), (52, 48, 48))
-    cv.rect(D(x + w * 0.12), D(y + h * 0.68), D(w * 0.3), D(h * 0.14), (84, 78, 72))
-    cv.rect(D(x), D(y + h * 0.82), D(w), D(h * 0.18), (96, 64, 38))
-    halo(cv, x + w * 0.2, y + h * 0.6, h * 0.13, (255, 150, 45))
+    sun_disc(cv, x + w * 0.12, y + h * 0.16, h * 0.1)
+    ridge(cv, x, y + h * 0.26, w, h * 0.44, (168, 116, 72), seed=5)
+    ridge(cv, x, y + h * 0.42, w, h * 0.32, (146, 96, 58), seed=9)
+    # terraced open pit, left
+    for i in range(3):
+        cv.poly([(D(x + w * (0.04 + 0.05 * i)), D(y + h * (0.62 + 0.07 * i))),
+                 (D(x + w * (0.42 - 0.04 * i)), D(y + h * (0.62 + 0.07 * i))),
+                 (D(x + w * (0.38 - 0.04 * i)), D(y + h * (0.69 + 0.07 * i))),
+                 (D(x + w * (0.08 + 0.05 * i)), D(y + h * (0.69 + 0.07 * i)))],
+                (128 - 14 * i, 84 - 10 * i, 50 - 6 * i))
+    # headframe with cross bracing
+    hx = x + w * 0.6
+    cv.line(D(hx), D(y + h * 0.84), D(hx + w * 0.09), D(y + h * 0.26),
+            (52, 48, 48), thick=D(2.4))
+    cv.line(D(hx + w * 0.18), D(y + h * 0.84), D(hx + w * 0.09),
+            D(y + h * 0.26), (52, 48, 48), thick=D(2.4))
+    cv.line(D(hx + w * 0.03), D(y + h * 0.62), D(hx + w * 0.15),
+            D(y + h * 0.62), (52, 48, 48), thick=D(1.6))
+    cv.circle(D(hx + w * 0.09), D(y + h * 0.26), D(h * 0.05), (52, 48, 48))
+    cv.line(D(hx + w * 0.09), D(y + h * 0.26), D(hx + w * 0.09),
+            D(y + h * 0.5), (52, 48, 48), thick=D(1.2))
+    # conveyor to the processing shed
+    cv.line(D(hx + w * 0.12), D(y + h * 0.44), D(x + w * 0.94),
+            D(y + h * 0.66), (84, 78, 72), thick=D(2))
+    cv.rect(D(x + w * 0.86), D(y + h * 0.62), D(w * 0.12), D(h * 0.2),
+            (84, 78, 72))
+    cv.poly([(D(x + w * 0.85), D(y + h * 0.62)), (D(x + w * 0.92),
+             D(y + h * 0.54)), (D(x + w * 0.99), D(y + h * 0.62))],
+            (62, 58, 54))
+    cv.rect(D(x), D(y + h * 0.84), D(w), D(h * 0.16), (96, 64, 38))
+    # haul truck silhouette
+    tx, ty = x + w * 0.44, y + h * 0.76
+    cv.rect(D(tx), D(ty), D(w * 0.13), D(h * 0.07), (58, 52, 48))
+    cv.rect(D(tx + w * 0.13), D(ty + h * 0.02), D(w * 0.05), D(h * 0.05),
+            (58, 52, 48))
+    cv.circle(D(tx + w * 0.03), D(ty + h * 0.085), D(h * 0.028), (40, 36, 34))
+    cv.circle(D(tx + w * 0.1), D(ty + h * 0.085), D(h * 0.028), (40, 36, 34))
+    halo(cv, x + w * 0.24, y + h * 0.52, h * 0.11, (255, 150, 45))
 
 
 def scene_forum(cv, x, y, w, h):
@@ -190,22 +259,47 @@ def scene_forum(cv, x, y, w, h):
 
 
 def scene_port(cv, x, y, w, h):
+    # Reconstructed port: pier with two cranes, container stacks,
+    # a berthed ship, and the strike streak over the water.
     wash(cv, x, y, w, h, (36, 54, 96), (110, 96, 110))
-    cv.rect(D(x), D(y + h * 0.66), D(w), D(h * 0.34), (34, 74, 128))
-    # pier and crane
-    cv.rect(D(x + w * 0.08), D(y + h * 0.6), D(w * 0.84), D(h * 0.07), (96, 100, 112))
-    cv.line(D(x + w * 0.3), D(y + h * 0.6), D(x + w * 0.3), D(y + h * 0.22),
-            (214, 180, 92), thick=D(2.4))
-    cv.line(D(x + w * 0.3), D(y + h * 0.22), D(x + w * 0.62), D(y + h * 0.22),
-            (214, 180, 92), thick=D(2.4))
-    cv.line(D(x + w * 0.56), D(y + h * 0.22), D(x + w * 0.56), D(y + h * 0.4),
-            (214, 180, 92), thick=D(1.4))
-    cv.rect(D(x + w * 0.5), D(y + h * 0.4), D(w * 0.12), D(h * 0.1), (184, 58, 50))
-    # missile streak and splash
-    cv.line(D(x + w * 0.78), D(y + h * 0.06), D(x + w * 0.62), D(y + h * 0.58),
+    cv.rect(D(x), D(y + h * 0.68), D(w), D(h * 0.32), (34, 74, 128))
+    # berthed ship, left
+    cv.poly([(D(x + w * 0.04), D(y + h * 0.62)), (D(x + w * 0.34),
+             D(y + h * 0.62)), (D(x + w * 0.3), D(y + h * 0.74)),
+             (D(x + w * 0.08), D(y + h * 0.74))], (44, 48, 64))
+    cv.rect(D(x + w * 0.24), D(y + h * 0.5), D(w * 0.07), D(h * 0.12),
+            (220, 216, 204))
+    for i, cc in enumerate(((184, 58, 50), (52, 104, 186), (214, 180, 92))):
+        cv.rect(D(x + w * (0.07 + 0.06 * i)), D(y + h * 0.54), D(w * 0.05),
+                D(h * 0.08), cc)
+    # pier deck and piles
+    cv.rect(D(x + w * 0.36), D(y + h * 0.6), D(w * 0.6), D(h * 0.06),
+            (96, 100, 112))
+    for i in range(4):
+        cv.rect(D(x + w * (0.42 + 0.14 * i)), D(y + h * 0.66), D(w * 0.02),
+                D(h * 0.14), (72, 76, 88))
+    # container stacks on the pier
+    for i, cc in enumerate(((184, 58, 50), (52, 104, 186), (74, 140, 90),
+                            (214, 180, 92))):
+        cv.rect(D(x + w * (0.78 + 0.05 * (i % 2))),
+                D(y + h * (0.52 - 0.09 * (i // 2))), D(w * 0.045),
+                D(h * 0.08), cc)
+    # two cranes
+    for cx in (0.46, 0.66):
+        cv.line(D(x + w * cx), D(y + h * 0.6), D(x + w * cx),
+                D(y + h * 0.2), (214, 180, 92), thick=D(2.4))
+        cv.line(D(x + w * cx), D(y + h * 0.2), D(x + w * (cx + 0.16)),
+                D(y + h * 0.2), (214, 180, 92), thick=D(2.4))
+        cv.line(D(x + w * (cx + 0.13)), D(y + h * 0.2),
+                D(x + w * (cx + 0.13)), D(y + h * 0.36), (214, 180, 92),
+                thick=D(1.3))
+    cv.rect(D(x + w * 0.56), D(y + h * 0.36), D(w * 0.07), D(h * 0.07),
+            (184, 58, 50))
+    # missile streak and splash at the pier
+    cv.line(D(x + w * 0.9), D(y + h * 0.05), D(x + w * 0.72), D(y + h * 0.58),
             (246, 196, 92), thick=D(1.8))
-    halo(cv, x + w * 0.62, y + h * 0.6, h * 0.15, (255, 150, 45))
-    waves(cv, x + w * 0.06, y + h * 0.76, w * 0.88, h * 0.16, (150, 196, 240))
+    halo(cv, x + w * 0.72, y + h * 0.6, h * 0.14, (255, 150, 45))
+    waves(cv, x + w * 0.06, y + h * 0.78, w * 0.88, h * 0.15, (150, 196, 240))
 
 
 def scene_protest(cv, x, y, w, h):

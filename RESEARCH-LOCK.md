@@ -15,6 +15,14 @@ SE ASIA 3, OCEANIA 3, GLOBAL 3, SPACE 2.
 Selected for the image: 46 stories (3 heroes, 12 grid
 cards, 31 ALSO lines), at least one per region — above
 Bedill's minimum of more than 44 displayed stories.
+TOP 10 ELITE revision (branch top10): 10 main cards in
+3+3+4 layout + 36 additional = 46 stories, 13 regions.
+FINAL REVISION (branch top10, 2026-12-06): total reduced
+to 27 stories (10 main cards + 17 additional chosen by
+relevance and source strength, renumbered 11-27), still
+13 regions; four marked illustrations (vote, court/US
+flag, mine, port) reconstructed as richer original
+procedural scenes. Commit 2bc6334 kept as backup.
 Excluded from selection (12, kept in database):
 Jordan Safadi, KRG fuel claim, IRGC drone-boat claim
 (unverified), Araghchi Doha arrival (snippet only),

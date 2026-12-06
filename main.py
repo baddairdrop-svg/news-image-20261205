@@ -337,7 +337,7 @@ def draw_masthead(cv):
     cv.rect(D(0), D(100), D(1024), D(3), GOLD)
     draw_text(cv, 16, 10, "THE WORLD IN ONE DAY", "SANSB", 10, GOLD,
               tracking=2.2)
-    draw_right(cv, 1008, 10, "TOP 10 CARDS · 46 STORIES · 13 REGIONS · UTC",
+    draw_right(cv, 1008, 10, "TOP 10 CARDS · 27 STORIES · 13 REGIONS · UTC",
                "SANSB", 8.5, IVORY, tracking=0.6)
     draw_text(cv, 16, 24, "Saturday 5 December 2026", "SERIFB", 44, PAPER)
     draw_text(cv, 16, 76,
@@ -518,10 +518,10 @@ def draw_map_panel(cv, stories, x, y, w, h):
         cv.ring(D(px), D(py), D(7), PAPER, thick=D(1))
         draw_center(cv, px, py - 3.5, str(story["n"]), "SANSB", 7, PAPER)
     ly = y + h - 34
-    draw_text(cv, x + 10, ly, "Africa 6 · Europe 14 · Mid-East 11 · "
-              "Americas 9", "SANS", 7.5, IVORY)
-    draw_text(cv, x + 10, ly + 11, "Asia-Pacific 13 · Global 3 · "
-              "Space 2 — 13 regions", "SANS", 7.5, IVORY)
+    draw_text(cv, x + 10, ly, "Africa 4 · Europe 5 · Mid-East 5 · "
+              "Americas 4", "SANS", 7.5, IVORY)
+    draw_text(cv, x + 10, ly + 11, "Asia-Pacific 6 · Global 2 · "
+              "Space 1 — 13 regions", "SANS", 7.5, IVORY)
     draw_text(cv, x + 10, ly + 22, "Pins 1-10 above; every pin dated "
               "5 Dec 2026 (UTC).", "SANS", 7, (150, 168, 196))
 
@@ -534,7 +534,7 @@ def draw_also(cv, also, x, y, w, h):
               "SANSB", 8.5, GOLD, tracking=1.0)
     draw_right(cv, x + w - 10, y + 8, "ALL DATED 5 DEC · SOURCED",
                "SANSB", 7, IVORY)
-    cols = 3
+    cols = 2
     rows = (len(also) + cols - 1) // cols
     col_w = (w - 24) / cols
     row_h = (h - 34) / rows
@@ -545,16 +545,16 @@ def draw_also(cv, also, x, y, w, h):
         if row:
             cv.rect(D(cx), D(cy - 3), D(col_w - 12), D(1), NAVY3)
         color = REGION_COLOR.get(story["region"], GOLD)
-        picto(cv, story["scene"], cx + 9, cy + 9, 7, color)
+        picto(cv, story["scene"], cx + 10, cy + 10, 8, color)
         head = "%d. %s" % (story["n"], story["head"])
-        while text_width(head, "SANSB", 7.6) > col_w - 30 and len(head) > 12:
+        while text_width(head, "SANSB", 8.6) > col_w - 32 and len(head) > 12:
             head = head[:-2].rstrip() + "…"
-        draw_text(cv, cx + 20, cy, head, "SANSB", 7.6, PAPER)
+        draw_text(cv, cx + 22, cy, head, "SANSB", 8.6, PAPER)
         meta = "%s · %s · %s" % (story["region"], story["src"],
                                  story["status"])
-        while text_width(meta, "SANS", 6.8) > col_w - 30 and len(meta) > 12:
+        while text_width(meta, "SANS", 7.6) > col_w - 32 and len(meta) > 12:
             meta = meta[:-2].rstrip() + "…"
-        draw_text(cv, cx + 20, cy + 9, meta, "SANS", 6.8,
+        draw_text(cv, cx + 22, cy + 11, meta, "SANS", 7.6,
                   (150, 168, 196))
 
 
@@ -586,7 +586,7 @@ def draw_footer(cv):
               "/ CLAIM as labelled · All times UTC",
               "SANS", 7.4, IVORY)
     draw_right(cv, 1008, y + 46,
-               "All 46 dated Sat 5 Dec 2026 · original drawings, not photos",
+               "All 27 dated Sat 5 Dec 2026 · original drawings, not photos",
                "SANS", 7.4, (150, 168, 196))
 
 
@@ -596,7 +596,16 @@ def main():
     draw_stats(cv)
 
     top10 = STORIES[:10]
-    also = STORIES[10:]
+    # Final revision: 27 total stories (10 main + 17 additional),
+    # chosen by relevance and source strength; renumbered 11-27.
+    also_pick = (11, 12, 13, 14, 15, 16, 20, 23, 24, 25, 27, 28,
+                 31, 33, 35, 36, 44)
+    by_n = {s["n"]: s for s in STORIES}
+    also = []
+    for i, n in enumerate(also_pick):
+        story = dict(by_n[n])
+        story["n"] = 11 + i
+        also.append(story)
 
     # Row 1: 3 featured cards (stories 1-3)
     w3 = (996 - 24) / 3
@@ -623,7 +632,8 @@ def main():
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     size = write_png(out, path)
     print("wrote %s: %d bytes, %dx%d, %d stories, %d regions"
-          % (path, size, W, H, len(STORIES), len(REGION_COUNTS)))
+          % (path, size, W, H, len(top10) + len(also),
+             len(REGION_COUNTS)))
 
 
 if __name__ == "__main__":
