@@ -18,7 +18,7 @@ REGION_COUNTS = [
 # Heroes 1-3, grid 4-15, ALSO 16-36.
 STORIES = [
     dict(n=1, region="AFRICA", cat="ELECTION", loc="BANJUL, GAMBIA",
-         head="Gambians vote as Barrow seeks a third term",
+         head="Gambia votes; Barrow seeks 3rd term",
          body="About 1.15M voters drop marbles into drums to pick "
               "among 7 candidates. Polls 08:00-17:00 GMT, result "
               "expected Sunday night.",
@@ -34,7 +34,7 @@ STORIES = [
          src="Reuters", status="REPORTED", scene="dam",
          lon=31.5, lat=49.8),
     dict(n=3, region="N. AMERICA", cat="JUSTICE", loc="FORT HOOD, USA",
-         head="Fort Hood shooter executed by firing squad",
+         head="Fort Hood shooter executed",
          body="Nidal Hasan was pronounced dead 1:17 p.m. CST "
               "(19:17 UTC) before 55 victims and family members.",
          why="First US military execution since 1961.",
@@ -97,14 +97,14 @@ STORIES = [
          src="CPCB - BusinessLine", status="OFFICIAL", scene="smog",
          lon=77.2, lat=28.6),
     dict(n=12, region="GLOBAL", cat="ECONOMY", loc="TASHKENT",
-         head="World Bank aims to match $100bn record",
+         head="World Bank targets $100bn IDA22",
          body="IDA22 targets $100bn for 78 poorest nations, "
               "2028-2031, matching IDA21 record.",
          why="Donors gave $23.7bn to reach $100bn last time.",
          src="Reuters", status="OFFICIAL", scene="bank",
          lon=69.2, lat=41.3),
     dict(n=13, region="SPACE", cat="SPACE", loc="VANDENBERG, USA",
-         head="SpaceX launches NROL-132 spy satellites",
+         head="SpaceX launches NROL-132 satellites",
          body="Falcon 9 lifted off 21:00 UTC Saturday, 21st flight, "
               "81st Vandenberg launch of 2026.",
          why="Booster aimed for drone-ship landing.",

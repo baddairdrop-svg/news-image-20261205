@@ -337,7 +337,7 @@ def draw_masthead(cv):
     cv.rect(D(0), D(100), D(1024), D(3), GOLD)
     draw_text(cv, 16, 10, "THE WORLD IN ONE DAY", "SANSB", 10, GOLD,
               tracking=2.2)
-    draw_right(cv, 1008, 10, "46 STORIES · 13 REGIONS · ALL 5 DEC 2026 · UTC",
+    draw_right(cv, 1008, 10, "TOP 10 CARDS · 46 STORIES · 13 REGIONS · UTC",
                "SANSB", 8.5, IVORY, tracking=0.6)
     draw_text(cv, 16, 24, "Saturday 5 December 2026", "SERIFB", 44, PAPER)
     draw_text(cv, 16, 76,
@@ -412,6 +412,35 @@ def draw_hero(cv, story, x, y, w, h):
           STATUS_COLOR[story["status"]])
 
 
+def draw_main_card(cv, story, x, y, w, h):
+    card_frame(cv, x, y, w, h)
+    scene_h = 80
+    cv.clip = (D(x + 1), D(y + 3), D(x + w - 1), D(y + 3 + scene_h))
+    SCENES[story["scene"]](cv, x + 1, y + 3, w - 2, scene_h)
+    cv.clip = None
+    number_disc(cv, x + 15, y + 15, story["n"])
+    ty = y + scene_h + 9
+    kicker = "%s · %s" % (story["loc"], story["cat"])
+    if text_width(kicker, "SANSB", 7, 0.4) > w - 18:
+        kicker = story["loc"]
+    draw_text(cv, x + 9, ty, kicker, "SANSB", 7,
+              REGION_COLOR.get(story["region"], SLATE), tracking=0.4)
+    ty += 11
+    ty = draw_wrapped(cv, x + 9, ty, story["head"], "SERIFB", 13,
+                      INK, w - 18, 15, max_lines=2)
+    ty += 2
+    ty = draw_wrapped(cv, x + 9, ty, story["body"], "SANS", 8.4,
+                      SLATE_DARK, w - 18, 10.5, max_lines=4)
+    cv.rect(D(x + 9), D(ty + 2), D(22), D(2), GOLD)
+    draw_wrapped(cv, x + 9, ty + 7, "WHY IT MATTERS: " + story["why"],
+                 "SANS", 7.6, SLATE, w - 18, 9.5, max_lines=2)
+    by = y + h - 18
+    draw_text(cv, x + 9, by + 2, story["src"], "SANS", 7.2, SLATE)
+    bw = text_width(story["status"], "SANSB", 7.2) + 10
+    badge(cv, x + w - bw - 8, by, story["status"],
+          STATUS_COLOR[story["status"]])
+
+
 def draw_grid_card(cv, story, x, y, w, h):
     card_frame(cv, x, y, w, h)
     scene_h = 38
@@ -445,12 +474,12 @@ def draw_map_panel(cv, stories, x, y, w, h):
     cv.frame(D(x), D(y), D(w), D(h), NAVY3, thick=D(1))
     draw_text(cv, x + 10, y + 8, "WHERE IT HAPPENED", "SANSB", 8.5, GOLD,
               tracking=1.2)
-    draw_right(cv, x + w - 10, y + 8, "PINS 1-15", "SANSB", 7.5, IVORY)
+    draw_right(cv, x + w - 10, y + 8, "PINS 1-10", "SANSB", 7.5, IVORY)
     mx, my, mw, mh = x + 8, y + 26, w - 16, h - 66
     draw_world_map(cv, mx, my, mw, mh, (86, 140, 96), (24, 48, 88),
                    (52, 84, 130))
     for story in stories:
-        if "lon" not in story:
+        if "lon" not in story or story["n"] > 10:
             continue
         px, py = map_point(mx, my, mw, mh, story["lon"], story["lat"])
         cv.circle(D(px), D(py), D(7), RED)
@@ -461,14 +490,15 @@ def draw_map_panel(cv, stories, x, y, w, h):
               "Americas 9", "SANS", 7.5, IVORY)
     draw_text(cv, x + 10, ly + 11, "Asia-Pacific 13 · Global 3 · "
               "Space 2 — 13 regions", "SANS", 7.5, IVORY)
-    draw_text(cv, x + 10, ly + 22, "Pins 1-15 above; every pin dated "
+    draw_text(cv, x + 10, ly + 22, "Pins 1-10 above; every pin dated "
               "5 Dec 2026 (UTC).", "SANS", 7, (150, 168, 196))
 
 
 def draw_also(cv, also, x, y, w, h):
     cv.rect(D(x), D(y), D(w), D(h), NAVY2)
     cv.frame(D(x), D(y), D(w), D(h), NAVY3, thick=D(1))
-    draw_text(cv, x + 10, y + 8, "ALSO ON SATURDAY 5 DECEMBER — 31 MORE",
+    draw_text(cv, x + 10, y + 8,
+              "ALSO ON SATURDAY 5 DECEMBER — %d MORE" % len(also),
               "SANSB", 8.5, GOLD, tracking=1.0)
     draw_right(cv, x + w - 10, y + 8, "ALL DATED 5 DEC · SOURCED",
                "SANSB", 7, IVORY)
@@ -533,22 +563,17 @@ def main():
     draw_masthead(cv)
     draw_stats(cv)
 
-    heroes = STORIES[:3]
-    grid = STORIES[3:15]
-    also = STORIES[15:]
+    top10 = STORIES[:10]
+    also = STORIES[10:]
 
-    hw = (996 - 24) / 3
-    for i, story in enumerate(heroes):
-        draw_hero(cv, story, 14 + i * (hw + 12), 174, hw, 200)
+    cw = (996 - 32) / 5
+    for i, story in enumerate(top10):
+        row, col = divmod(i, 5)
+        draw_main_card(cv, story, 14 + col * (cw + 8),
+                       174 + row * 246, cw, 238)
 
-    gw = (996 - 45) / 6
-    for i, story in enumerate(grid):
-        row, col = divmod(i, 6)
-        draw_grid_card(cv, story, 14 + col * (gw + 9),
-                       380 + row * 134, gw, 128)
-
-    draw_map_panel(cv, STORIES, 14, 654, 330, 272)
-    draw_also(cv, also, 352, 654, 658, 272)
+    draw_map_panel(cv, STORIES, 14, 666, 330, 260)
+    draw_also(cv, also, 352, 666, 658, 260)
     draw_region_bar(cv, 928)
     draw_footer(cv)
 
