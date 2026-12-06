@@ -442,10 +442,11 @@ def draw_main_card(cv, story, x, y, w, h):
 
 
 def draw_tier_card(cv, story, x, y, w, h, scene_h, head_size,
-                   body_size, show_why):
+                   body_size, show_why, body_lines=3):
     card_frame(cv, x, y, w, h)
-    cv.clip = (D(x + 1), D(y + 3), D(x + w - 1), D(y + 3 + scene_h))
-    SCENES[story["scene"]](cv, x + 1, y + 3, w - 2, scene_h)
+    # scene fills the card top edge-to-edge (no white strip above it)
+    cv.clip = (D(x + 1), D(y + 1), D(x + w - 1), D(y + 1 + scene_h))
+    SCENES[story["scene"]](cv, x + 1, y + 1, w - 2, scene_h)
     cv.clip = None
     number_disc(cv, x + 15, y + 15, story["n"])
     ty = y + scene_h + 9
@@ -460,7 +461,8 @@ def draw_tier_card(cv, story, x, y, w, h, scene_h, head_size,
                       max_lines=2)
     ty += 2
     ty = draw_wrapped(cv, x + 9, ty, story["body"], "SANS", body_size,
-                      SLATE_DARK, w - 18, body_size + 2, max_lines=3)
+                      SLATE_DARK, w - 18, body_size + 2,
+                      max_lines=body_lines)
     if show_why:
         cv.rect(D(x + 9), D(ty + 2), D(22), D(2), GOLD)
         draw_wrapped(cv, x + 9, ty + 7,
@@ -507,7 +509,7 @@ def draw_map_panel(cv, stories, x, y, w, h):
     draw_text(cv, x + 10, y + 8, "WHERE IT HAPPENED", "SANSB", 8.5, GOLD,
               tracking=1.2)
     draw_right(cv, x + w - 10, y + 8, "PINS 1-10", "SANSB", 7.5, IVORY)
-    mx, my, mw, mh = x + 8, y + 26, w - 16, h - 66
+    mx, my, mw, mh = x + 8, y + 24, w - 16, h - 56
     draw_world_map(cv, mx, my, mw, mh, (86, 140, 96), (24, 48, 88),
                    (52, 84, 130))
     for story in stories:
@@ -545,16 +547,16 @@ def draw_also(cv, also, x, y, w, h):
         if row:
             cv.rect(D(cx), D(cy - 3), D(col_w - 12), D(1), NAVY3)
         color = REGION_COLOR.get(story["region"], GOLD)
-        picto(cv, story["scene"], cx + 10, cy + 10, 8, color)
+        picto(cv, story["scene"], cx + 11, cy + 11, 9, color)
         head = "%d. %s" % (story["n"], story["head"])
-        while text_width(head, "SANSB", 8.6) > col_w - 32 and len(head) > 12:
+        while text_width(head, "SANSB", 9) > col_w - 34 and len(head) > 12:
             head = head[:-2].rstrip() + "…"
-        draw_text(cv, cx + 22, cy, head, "SANSB", 8.6, PAPER)
+        draw_text(cv, cx + 24, cy, head, "SANSB", 9, PAPER)
         meta = "%s · %s · %s" % (story["region"], story["src"],
                                  story["status"])
-        while text_width(meta, "SANS", 7.6) > col_w - 32 and len(meta) > 12:
+        while text_width(meta, "SANS", 8) > col_w - 34 and len(meta) > 12:
             meta = meta[:-2].rstrip() + "…"
-        draw_text(cv, cx + 22, cy + 11, meta, "SANS", 7.6,
+        draw_text(cv, cx + 24, cy + 12, meta, "SANS", 8,
                   (150, 168, 196))
 
 
@@ -619,11 +621,11 @@ def main():
     # Row 3: 4 global cards (stories 7-10)
     w4 = (996 - 36) / 4
     for i, story in enumerate(top10[6:10]):
-        draw_tier_card(cv, story, 14 + i * (w4 + 12), 530, w4, 140,
-                       40, 11.5, 7.8, False)
+        draw_tier_card(cv, story, 14 + i * (w4 + 12), 530, w4, 160,
+                       40, 11.5, 7.8, True, body_lines=2)
 
-    draw_map_panel(cv, STORIES, 14, 678, 330, 248)
-    draw_also(cv, also, 352, 678, 658, 248)
+    draw_map_panel(cv, STORIES, 14, 698, 330, 228)
+    draw_also(cv, also, 352, 698, 658, 228)
     draw_region_bar(cv, 928)
     draw_footer(cv)
 

@@ -22,7 +22,8 @@ STORIES = [
          body="About 1.15M voters drop marbles into drums to pick "
               "among 7 candidates. Polls 08:00-17:00 GMT, result "
               "expected Sunday night.",
-         why="First vote since parliament rejected term limits.",
+         why="The result decides whether Barrow governs a third "
+             "term or Gambia gets a new president after nine years.",
          src="AP - Reuters", status="CONFIRMED", scene="vote",
          lon=-16.6, lat=13.5),
     dict(n=2, region="E. EUROPE", cat="WAR & ENERGY", loc="KYIV, UKRAINE",
@@ -30,63 +31,72 @@ STORIES = [
          body="Russian attacks overnight into Saturday killed at "
               "least 12. Kyiv says 25 cruise missiles were shot "
               "down and 123 drones mostly neutralised.",
-         why="Kaniv hydro station named a primary target.",
+         why="Strikes on dams and power sites raise the risk of "
+             "winter blackouts far beyond the front line.",
          src="Reuters", status="REPORTED", scene="dam",
          lon=31.5, lat=49.8),
     dict(n=3, region="N. AMERICA", cat="JUSTICE", loc="FORT HOOD, USA",
          head="Fort Hood shooter executed",
          body="Nidal Hasan was pronounced dead 1:17 p.m. CST "
               "(19:17 UTC) before 55 victims and family members.",
-         why="First US military execution since 1961.",
+         why="It ends a 65-year pause in US military executions "
+             "and revives debate over the death penalty in uniform.",
          src="U.S. Army", status="OFFICIAL", scene="court",
          lon=-97.8, lat=31.1),
     dict(n=4, region="S. ASIA", cat="SECURITY", loc="REKO DIQ, PAKISTAN",
          head="Mine seized; 8 killed, hostages held",
          body="Militants stormed Barrick's camp overnight. Later "
               "toll: 8 killed, incl. 1 Australian.",
-         why="Rescue operation ran through Saturday.",
+         why="The attack puts worker safety at one of Pakistan's "
+             "largest mining projects under scrutiny.",
          src="Reuters - CNN", status="REPORTED", scene="mine",
          lon=62.1, lat=29.1),
     dict(n=5, region="MID-EAST", cat="DIPLOMACY", loc="DOHA, QATAR",
          head="Guterres: Israel seeks instability",
          body="At Doha Forum, the UN chief said Israel wants "
               "instability to avoid a Palestinian state.",
-         why="Forum opened Saturday under 'Global Trust'.",
+         why="His remarks frame the Doha talks on Gaza and "
+             "regional de-escalation as his term nears its end.",
          src="Clash Report - AP", status="REPORTED", scene="forum",
          lon=51.5, lat=25.3),
     dict(n=6, region="MID-EAST", cat="DEFENCE", loc="FARASAN, SAUDI ARABIA",
          head="Houthi missile hits Farasan port pier",
          body="Saudi command: missile hit floating pier Saturday, "
               "limited damage, no casualties.",
-         why="Houthi Riyadh claims kept separate as claims.",
+         why="Strikes on Red Sea ports threaten shipping and "
+             "energy infrastructure along Saudi Arabia's coast.",
          src="ISW - NewsCentral", status="CONFIRMED", scene="port",
          lon=41.9, lat=16.7),
     dict(n=7, region="MID-EAST", cat="POLITICS", loc="BEIRUT, LEBANON",
          head="Hezbollah chief vows more protests",
          body="Naim Qassem launched a campaign Saturday as Beirut "
               "roads were blocked a fifth day.",
-         why="80+ security injured is cumulative since Tuesday.",
+         why="Five days of roadblocks signal a deepening "
+             "standoff with the Lebanese state.",
          src="Reuters", status="CONFIRMED", scene="protest",
          lon=35.5, lat=33.9),
     dict(n=8, region="AFRICA", cat="SECURITY", loc="PLATEAU, NIGERIA",
          head="Plateau toll rises to 62 on Saturday",
          body="Barkin Ladi attacks began Thursday, spread Friday. "
               "Update: 58 residents, 4 security killed.",
-         why="Deaths are Thu-Fri, not Saturday-only.",
+         why="The rising toll underlines the recurring communal "
+             "violence that has plagued Plateau State.",
          src="Reuters - ThisDay", status="REPORTED", scene="village",
          lon=8.9, lat=9.2),
     dict(n=9, region="SE ASIA", cat="MARITIME", loc="SOUTH CHINA SEA",
          head="China water-cannons Philippine vessel",
          body="Beijing said it used water cannon Saturday; Manila "
               "said its ship was closed to 80 yards.",
-         why="Both accounts attributed, neither picked.",
+         why="Another escalation in the disputed South China "
+             "Sea, claimed by both sides.",
          src="Reuters", status="REPORTED", scene="ship",
          lon=118.0, lat=20.5),
     dict(n=10, region="OCEANIA", cat="WEATHER", loc="SYDNEY, AUSTRALIA",
          head="Heatwave keeps bushfire risk high",
          body="Inland 40-42C Saturday, coast eased to 27-28C. "
               "Sydney's 40C peak was Friday.",
-         why="Fire risk rated high, including Sydney.",
+         why="Extreme heat raises health and bushfire risks "
+             "across the southeast.",
          src="Reuters - BoM", status="OFFICIAL", scene="heat",
          lon=151.2, lat=-33.9),
     dict(n=11, region="S. ASIA", cat="ENVIRONMENT", loc="DELHI, INDIA",
